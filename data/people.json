@@ -216,7 +216,12 @@
       "current": true,
       "photo": "https://www.aitormg.eu/assets/img/profile.png",
       "description": "Aitor studied Electrical Engineering and is working on data analyses and modelling of human intracranial recordings.",
-      "links": []
+      "links": [
+        {
+          "label": "personal webpage",
+          "url": "https://www.aitormg.eu/"
+        }
+      ]
     }
   ]
 }
