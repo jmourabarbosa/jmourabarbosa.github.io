@@ -31,7 +31,7 @@
       "positionType": "leader",
       "current": true,
       "photo": "/images/people/joao-barbosa.jpg",
-      "description": "I have a background in computer science, a degree I pursued in Braga (U. Minho, Portugal) and in Amsterdam (UvA, Netherlands). This was later combined with a masters in bioinformatics in Bologna (UNIBO, Italy). During my masters I got fascinated by neurobiology and, after a gap year traveling through Central America, I decided to pursue a PhD in computational neuroscience. Under the supervision of <a href=\"https://braincircuitsbehavior.org/\">Albert Compte</a> (UB, Spain), I got interested in biophysical models of working memory bridging data across all scales (synaptic dynamics, spiking activity, EEG and behavior). During my postdoc under the supervision of <a href=\"https://lnc2.dec.ens.fr/en/member/655/srdjan-ostojic\">Srdjan Ostojic</a> (ENS, Paris) I shifted my interest towards flexible decision-making, and in particular how this cognitive feat engages a distributed network of interacting brain regions. I tackled these questions using normative and data-driven recurrent neural network models.",
+      "description": "Since 2025, I have been a Principal Investigator (INSERM) at the Neuromodulation Institute and NeuroSpin, Paris, where I lead a research group focused on computational neuroscience and machine learning approaches to understanding brain function.",
       "links": [
         {
           "label": "About",
