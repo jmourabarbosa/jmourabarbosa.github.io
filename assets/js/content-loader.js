@@ -239,6 +239,36 @@
   // ============================================================
   // PEOPLE
   // ============================================================
+  // Long bios are cut after a few lines (see .bio in site.css) with a button to
+  // open them. The button only shows where the text is really cut.
+  function setupBios(container) {
+    var bios = [].slice.call(container.querySelectorAll('.bio'));
+    function update() {
+      bios.forEach(function (bio) {
+        if (!bio.classList.contains('is-open')) bio.nextElementSibling.hidden = bio.scrollHeight <= bio.clientHeight + 2;
+      });
+    }
+    function toggle(bio, open) {
+      var btn = bio.nextElementSibling;
+      bio.classList.toggle('is-open', open);
+      btn.textContent = open ? 'Show less' : 'Show more';
+      btn.setAttribute('aria-expanded', open);
+    }
+    bios.forEach(function (bio) {
+      bio.nextElementSibling.addEventListener('click', function () {
+        toggle(bio, !bio.classList.contains('is-open'));
+        update();
+      });
+      // Tabbing to a link in the hidden part opens the bio
+      bio.addEventListener('focusin', function (e) {
+        if (!bio.nextElementSibling.hidden && e.target.matches(':focus-visible')) toggle(bio, true);
+      });
+    });
+    update();
+    if (window.ResizeObserver) new ResizeObserver(update).observe(container);
+    if (document.fonts) document.fonts.ready.then(update);
+  }
+
   window.ContentLoader.renderPeople = function (containerId) {
     return renderInto(containerId, 'people.json', function (data) {
       function member(p) {
@@ -246,7 +276,8 @@
           (p.photo ? '<img src="' + p.photo + '" alt="' + p.name + '" width="480" height="480" loading="lazy">' : '') +
           itemActions('Person', p.id, true) +
           '<h3>' + p.name + '</h3><p class="position">' + p.position + '</p>' +
-          (p.description ? '<div class="bio">' + p.description + '</div>' : '') +
+          (p.description ? '<div class="bio">' + p.description + '</div>' +
+            '<button type="button" class="bio-toggle" aria-expanded="false" hidden>Show more</button>' : '') +
           '<p class="links">' + linkList(p.links) + '</p></article>';
       }
 
@@ -261,6 +292,9 @@
       return addButton('Add Person', 'addPerson') +
         '<div class="people">' + current.map(member).join('') + '</div>' +
         (alumni.length ? '<h3 class="sub">Alumni</h3><ul class="alumni">' + alumni.map(alumnus).join('') + '</ul>' : '');
+    }).then(function (container) {
+      if (container) setupBios(container);
+      return container;
     });
   };
 

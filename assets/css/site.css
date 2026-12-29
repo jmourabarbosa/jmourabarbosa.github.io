@@ -83,6 +83,9 @@ details .rows > li:first-child { border-top: 1px solid var(--line); padding-top:
 .person h3 { font-size: 17px; }
 .person .position { color: var(--soft); font-size: 14px; }
 .person .bio { font-size: 14px; line-height: 1.55; margin: 8px 0; }
+.person .bio:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+.bio-toggle { display: block; padding: 0 0 6px; font-size: 14px; }
+.bio-toggle[hidden] { display: none; }
 .person .bio strong { font-weight: 400; color: var(--soft); }
 .portrait { max-width: 240px; margin-bottom: 20px; }
 .alumni li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
