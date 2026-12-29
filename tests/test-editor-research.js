@@ -59,6 +59,24 @@ describe('Editor.Research', function () {
     });
   });
 
+  it('editIntro updates the research summary', function () {
+    window.ContentLoader.setCache('research.json', { header: { title: 'T', subtitle: 'Old' }, cards: [] });
+
+    window.Editor.editIntro();
+
+    return new Promise(function (resolve) { setTimeout(resolve, 50); }).then(function () {
+      assert.equal(document.getElementById('cms-field-intro').value, 'Old');
+      document.getElementById('cms-field-intro').value = 'New';
+      document.getElementById('cmsEditorSave').click();
+      return new Promise(function (resolve) { setTimeout(resolve, 50); });
+    }).then(function () {
+      assert.ok(savedArgs, 'saveData should have been called');
+      assert.equal(savedArgs.file, 'research.json');
+      assert.equal(savedArgs.data.header.subtitle, 'New');
+      assert.equal(savedArgs.data.header.title, 'T');
+    });
+  });
+
   it('editResearch updates title and sections by id', function () {
     var data = {
       cards: [

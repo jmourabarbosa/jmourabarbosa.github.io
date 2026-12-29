@@ -228,6 +228,20 @@
     return reordered;
   }
 
+  // The research summary shown above the people list and on the research page
+  window.Editor.editIntro = function () {
+    window.ContentLoader.fetchData('research.json').then(function (data) {
+      var header = data.header || {};
+      showModal('Edit Research Summary', fieldHtml('Text', 'intro', header.subtitle, 'richtext'), function () {
+        var text = getFieldValue('intro');
+        if (!text) { showEditorError('Text is required.'); throw new Error('Validation'); }
+        header.subtitle = text;
+        data.header = header;
+        saveAndReload('research.json', data, window.ContentLoader.renderIntro, 'cms-intro');
+      });
+    });
+  };
+
   window.Editor.addResearch = function () {
     window.ContentLoader.fetchData('research.json').then(function (data) {
       var form = fieldHtml('Title', 'title', '') +

@@ -138,6 +138,16 @@
   };
 
   // ============================================================
+  // INTRO: the research summary, shown on the homepage and the research page
+  // ============================================================
+  window.ContentLoader.renderIntro = function (containerId) {
+    return renderInto(containerId, 'research.json', function (data) {
+      return '<p class="lead">' + ((data.header && data.header.subtitle) || '') + '</p>' +
+        (isAdmin() ? '<button class="cms-add-btn" onclick="Editor.editIntro()">Edit text</button>' : '');
+    });
+  };
+
+  // ============================================================
   // RESEARCH
   // ============================================================
   window.ContentLoader.renderResearch = function (containerId) {
@@ -283,7 +293,7 @@
   window.ContentLoader.renderPage = function () {
     var CL = window.ContentLoader;
     return Promise.all([
-      CL.renderNews('cms-news'), CL.renderResearch('cms-research'), CL.renderPeople('cms-people'),
+      CL.renderIntro('cms-intro'), CL.renderNews('cms-news'), CL.renderResearch('cms-research'), CL.renderPeople('cms-people'),
       CL.renderPublications('cms-publications'), CL.renderTeaching('cms-teaching'), CL.renderCommunity('cms-community')
     ]).then(function () {
       var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));

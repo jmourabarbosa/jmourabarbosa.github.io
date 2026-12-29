@@ -31,8 +31,10 @@ img { display: block; max-width: 100%; height: auto; }
 .intro { padding: 72px 0 64px 220px; }
 .intro h1 { font-size: 34px; letter-spacing: -0.02em; }
 .intro .role { color: var(--soft); margin-top: 6px; }
-.intro .lead { font-size: 18px; max-width: 68ch; margin-top: 24px; }
-.intro .visually-hidden + .lead { margin-top: 0; }
+.lead { font-size: 18px; max-width: 68ch; }
+.intro .lead { margin-top: 24px; }
+#people .lead { margin-bottom: 32px; }
+h1.visually-hidden + .section { margin-top: 28px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .section { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 30px; border-top: 1px solid var(--ink); padding: 26px 0 72px; }
 .section > h2 { font-size: 16px; line-height: 1.6; position: sticky; top: 24px; align-self: start; }
