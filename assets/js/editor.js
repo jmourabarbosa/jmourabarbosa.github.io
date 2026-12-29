@@ -817,4 +817,50 @@
     });
   };
 
+  // ============================================================
+  // CV EDITOR
+  // ============================================================
+  function cvForm(entry, position, total) {
+    return fieldHtml('Years (e.g. 2024–present)', 'years', entry.years) +
+      fieldHtml('Description', 'text', entry.text, 'richtext') +
+      selectHtml('Position in the list (1 is the top)', 'cv-order', buildOrderOptions(total), String(position));
+  }
+
+  // Read the form into the entry and put it at the chosen position among the others
+  function saveCV(data, entry, others) {
+    var text = getFieldValue('text');
+    if (!text) { showEditorError('Description is required.'); throw new Error('Validation'); }
+    entry.years = getFieldValue('years');
+    entry.text = text;
+    data.entries = insertResearchCardAt(others, entry, getFieldValue('cv-order'));
+    return saveAndReload('cv.json', data, window.ContentLoader.renderCV, 'cms-cv');
+  }
+
+  window.Editor.addCV = function () {
+    window.ContentLoader.fetchData('cv.json').then(function (data) {
+      showModal('Add CV Entry', cvForm({}, 1, data.entries.length + 1), function () {
+        saveCV(data, { id: window.CMS.generateId('cv') }, data.entries);
+      });
+    });
+  };
+
+  window.Editor.editCV = function (id) {
+    window.ContentLoader.fetchData('cv.json').then(function (data) {
+      var index = data.entries.findIndex(function (e) { return e.id === id; });
+      if (index === -1) return;
+      var entry = data.entries[index];
+      showModal('Edit CV Entry', cvForm(entry, index + 1, data.entries.length), function () {
+        saveCV(data, entry, data.entries.filter(function (e) { return e.id !== id; }));
+      });
+    });
+  };
+
+  window.Editor.deleteCV = function (id) {
+    if (!confirm('Delete this CV entry?')) return;
+    window.ContentLoader.fetchData('cv.json').then(function (data) {
+      data.entries = data.entries.filter(function (e) { return e.id !== id; });
+      saveAndReload('cv.json', data, window.ContentLoader.renderCV, 'cms-cv');
+    });
+  };
+
 })();

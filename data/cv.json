@@ -1,0 +1,54 @@
+{
+  "entries": [
+    {
+      "id": "cv-1",
+      "years": "2025–present",
+      "text": "INSERM Researcher, Neuromodulation Institute and Neurospin, Paris"
+    },
+    {
+      "id": "cv-2",
+      "years": "2024–present",
+      "text": "Junior group leader at Neuromodulation Institute and Neurospin, Paris"
+    },
+    {
+      "id": "cv-3",
+      "years": "2023",
+      "text": "Visiting Researcher, <a href=\"http://neurostatslab.org/\">Williams lab</a>, Center for Computational Neuroscience at the Flatiron Institute"
+    },
+    {
+      "id": "cv-4",
+      "years": "2020–2024",
+      "text": "Postdoc, <a href=\"https://lnc2.dec.ens.fr/en/member/655/srdjan-ostojic\">Ostojic lab</a>, Group for Neural Theory, Ecole Normale Superieure"
+    },
+    {
+      "id": "cv-5",
+      "years": "2019–2020",
+      "text": "Postdoc, <a href=\"https://braincircuitsbehavior.org/people\">Compte lab</a>, Theoretical Neurobiology, IDIBAPS"
+    },
+    {
+      "id": "cv-6",
+      "years": "2016",
+      "text": "Visiting Researcher, <a href=\"https://www.timbuschman.com/\">Buschman lab</a>, Princeton University"
+    },
+    {
+      "id": "cv-7",
+      "years": "2013–2019",
+      "text": "PhD in Computational Neuroscience, <a href=\"https://braincircuitsbehavior.org/people\">Compte lab</a>, Universidad de Barcelona"
+    },
+    {
+      "id": "cv-8",
+      "years": "",
+      "text": "Gap year in Mexico"
+    },
+    {
+      "id": "cv-9",
+      "years": "2009–2011",
+      "text": "MSc in Bioinformatics, Università Di Bologna"
+    },
+    {
+      "id": "cv-10",
+      "years": "2006–2009",
+      "text": "BSc in Computer Science, Universidade do Minho, Universiteit van Amsterdam"
+    }
+  ]
+}

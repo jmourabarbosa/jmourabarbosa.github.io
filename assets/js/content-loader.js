@@ -298,6 +298,18 @@
   };
 
   // ============================================================
+  // CV: entries appear in the order they are stored
+  // ============================================================
+  window.ContentLoader.renderCV = function (containerId) {
+    return renderInto(containerId, 'cv.json', function (data) {
+      return addButton('Add CV Entry', 'addCV') + '<ul class="rows rows--cv">' + data.entries.map(function (entry) {
+        return '<li data-id="' + entry.id + '"><time>' + (entry.years || '') + '</time>' +
+          '<div>' + entry.text + ' ' + itemActions('CV', entry.id) + '</div></li>';
+      }).join('') + '</ul>';
+    });
+  };
+
+  // ============================================================
   // PAGE
   // ============================================================
   // Fill every section present on the page, then go to the #section in the
@@ -307,7 +319,8 @@
     return Promise.all([
       CL.renderPositions('cms-positions'), CL.renderIntro('cms-intro'),
       CL.renderNews('cms-news'), CL.renderResearch('cms-research'), CL.renderPeople('cms-people'),
-      CL.renderPublications('cms-publications'), CL.renderTeaching('cms-teaching'), CL.renderCommunity('cms-community')
+      CL.renderPublications('cms-publications'), CL.renderTeaching('cms-teaching'), CL.renderCommunity('cms-community'),
+      CL.renderCV('cms-cv')
     ]).then(function () {
       var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
       if (target) target.scrollIntoView();
