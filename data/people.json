@@ -230,8 +230,13 @@
       "positionType": "phd",
       "current": true,
       "photo": "https://media.licdn.com/dms/image/v2/D4D03AQHmYj6EiqQ8dg/profile-displayphoto-scale_400_400/B4DZlsrq4xJAAg-/0/1758465011800?e=1799884800&v=beta&t=l_XZvPnggoRv5QwRN74bv5IhzxAnAfsTpAnaOdEJe0g",
-      "description": "Mechanical Engineering,",
-      "links": []
+      "description": "Güneş studied Mechanical Engineering and is doing a PhD co-supervised by Joao and Philipp Domenech, inferring low-dimensional models of human intracranial recordings. ",
+      "links": [
+        {
+          "label": "github",
+          "url": "https://www.linkedin.com/in/gunescaginaydin/"
+        }
+      ]
     }
   ]
 }
