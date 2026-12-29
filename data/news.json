@@ -5,6 +5,11 @@
     "content": "Joao attended <a href=\"https://neurips.cc/Conferences/2026\">NeurIPS 2026</a> in Paris."
   },
   {
+    "id": "news-2026-rtp",
+    "date": "2026-12-08",
+    "content": "Our work appeared in the news on <a href=\"https://www.rtp.pt/noticias/pais/cientistas-portugueses-em-paris-estudam-cerebro-e-mecanismos-de-adaptacao_v1784168\">RTP</a>, in a piece about Joao and Eliana Lousada, Portuguese researchers studying the brain in Paris (in Portuguese)."
+  },
+  {
     "id": "news-2026-cosyne",
     "date": "2026-12-01",
     "content": "Lubna and Philipp got a poster accepted at <a href=\"https://www.cosyne.org/\">COSYNE 2027</a>, in Montréal (11–16 March 2027)."
