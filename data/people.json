@@ -222,6 +222,16 @@
           "url": "https://www.aitormg.eu/"
         }
       ]
+    },
+    {
+      "id": "person-1798578321141-n5goz",
+      "name": "Güneş Çağın Aydın",
+      "position": "PhD Student",
+      "positionType": "phd",
+      "current": true,
+      "photo": "https://media.licdn.com/dms/image/v2/D4D03AQHmYj6EiqQ8dg/profile-displayphoto-scale_400_400/B4DZlsrq4xJAAg-/0/1758465011800?e=1799884800&v=beta&t=l_XZvPnggoRv5QwRN74bv5IhzxAnAfsTpAnaOdEJe0g",
+      "description": "Mechanical Engineering,",
+      "links": []
     }
   ]
 }
