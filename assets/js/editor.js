@@ -125,6 +125,7 @@
   // ============================================================
   var POSITION_OPTIONS = [
     { value: 'leader', label: 'Group Leader' },
+    { value: 'postdoc', label: 'Postdoc' },
     { value: 'phd', label: 'PhD Student' },
     { value: 'engineer', label: 'Research Engineer' },
     { value: 'master', label: 'Master Student' },

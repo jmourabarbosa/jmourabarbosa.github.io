@@ -56,11 +56,11 @@
     {
       "id": "person-2",
       "name": "Melanie Tschiersch",
-      "position": "PhD Student",
+      "position": "Former PhD Student",
       "positionType": "phd",
       "current": false,
       "photo": "/images/people/melanie-tschiersch.jpg",
-      "description": "<strong>Co-supervised with Albert Compte</strong><br /> Melanie is an engineer and she will graduate soon. She has been working on data-analysis and modeling of working memory, in particular how the two prefrontal cortices interact with each other during working memory tasks. Monkey data comes from <a href=\"https://www.cmu.edu/bme/People/Faculty/profile/msmith.html\">Matthew Smith lab</a>.",
+      "description": "<strong>Co-supervised with Albert Compte</strong><br /> Melanie is an engineer who completed her PhD in January 2026. She worked on data-analysis and modeling of working memory, in particular how the two prefrontal cortices interact with each other during working memory tasks. Monkey data comes from <a href=\"https://www.cmu.edu/bme/People/Faculty/profile/msmith.html\">Matthew Smith lab</a>.",
       "links": [
         {
           "label": "Profile",
@@ -75,7 +75,7 @@
       "positionType": "phd",
       "current": true,
       "photo": "/images/people/lubna-abdul.jpg",
-      "description": "Lubna is the third year of her PhD thesis. She studied Physics and Science Communication. She is analysing and modelling behavioral and neural data collected from monkeys while they perform context-dependent decision making tasks. Monkey data comes from <a href=\"https://ekmillerlab.mit.edu/earl-miller/\">Earl Miller lab</a>.",
+      "description": "Lubna is in the third year of her PhD thesis. She studied Physics and Science Communication. She is analysing and modelling behavioral and neural data collected from monkeys while they perform context-dependent decision making tasks. Monkey data comes from <a href=\"https://ekmillerlab.mit.edu/earl-miller/\">Earl Miller lab</a>.",
       "links": [
         {
           "label": "linkedin",
@@ -86,11 +86,11 @@
     {
       "id": "person-4",
       "name": "Kaleab Belay",
-      "position": "Research Engineer",
+      "position": "Former Research Engineer",
       "positionType": "engineer",
       "current": false,
       "photo": "/images/people/kaleab-belay.jpg",
-      "description": "<strong>Co-supervised with Nikolas Karalis</strong><br /> Kaleab studied Computer Science and Machine learning. He is working in data-driven RNN models of neuromodulators. Data comes from <a href=\"https://www.neuronaldynamics.eu/team/nikolas\">Nikolas Karalis lab</a>.",
+      "description": "<strong>Co-supervised with Nikolas Karalis</strong><br /> Kaleab studied Computer Science and Machine learning. He worked on data-driven RNN models of neuromodulators. Data comes from <a href=\"https://www.neuronaldynamics.eu/team/nikolas\">Nikolas Karalis lab</a>.",
       "links": [
         {
           "label": "Google Scholar",
@@ -131,11 +131,11 @@
     {
       "id": "person-7",
       "name": "Clara Hornung",
-      "position": "Master Student",
+      "position": "Former Master Student",
       "positionType": "master",
       "current": false,
       "photo": "/images/people/clara-hornung.jpg",
-      "description": "Clara studied Cognitive Sciences. She is working on the geometry of working memory using E-phys decoding techniques.",
+      "description": "Clara studied Cognitive Sciences. She worked on the geometry of working memory using E-phys decoding techniques.",
       "links": []
     },
     {
@@ -143,9 +143,9 @@
       "name": "Arghavan Aslani",
       "position": "Master Student",
       "positionType": "master",
-      "current": false,
+      "current": true,
       "photo": "/images/people/arghavan-aslani.jpg",
-      "description": "Arghavan studied Electrical Engineering and Cognitive Sciences. She is working on distributed mechanisms of working memory using eye tracker and E-phys decoding techniques.",
+      "description": "Arghavan studied Electrical Engineering and Cognitive Sciences. She is doing a Master internship with us, working on distributed mechanisms of working memory using eye tracker and E-phys decoding techniques.",
       "links": [
         {
           "label": "Google Scholar",
@@ -199,7 +199,7 @@
       "position": "Research Engineer",
       "positionType": "engineer",
       "current": true,
-      "photo": "https://tangxinlab.org/img/People/Nico-Policzer.jpg",
+      "photo": "/images/people/nico-policzer.jpg",
       "description": "Nico studied Computer Science and is working on neuromodulated multi-region RNN.",
       "links": [
         {
@@ -211,10 +211,10 @@
     {
       "id": "person-1798578051221-7tskk",
       "name": "Aitor Morales-Gregorio",
-      "position": "postdoc",
-      "positionType": "phd",
+      "position": "Postdoc",
+      "positionType": "postdoc",
       "current": true,
-      "photo": "https://www.aitormg.eu/assets/img/profile.png",
+      "photo": "/images/people/aitor-morales-gregorio.jpg",
       "description": "Aitor studied Electrical Engineering and is working on data analyses and modelling of human intracranial recordings.",
       "links": [
         {
@@ -229,11 +229,11 @@
       "position": "PhD Student",
       "positionType": "phd",
       "current": true,
-      "photo": "https://media.licdn.com/dms/image/v2/D4D03AQHmYj6EiqQ8dg/profile-displayphoto-scale_400_400/B4DZlsrq4xJAAg-/0/1758465011800?e=1799884800&v=beta&t=l_XZvPnggoRv5QwRN74bv5IhzxAnAfsTpAnaOdEJe0g",
+      "photo": "/images/people/gunes-cagin-aydin.jpg",
       "description": "Güneş studied Mechanical Engineering and is doing a PhD co-supervised by Joao and Philipp Domenech, inferring low-dimensional models of human intracranial recordings. ",
       "links": [
         {
-          "label": "github",
+          "label": "LinkedIn",
           "url": "https://www.linkedin.com/in/gunescaginaydin/"
         }
       ]
