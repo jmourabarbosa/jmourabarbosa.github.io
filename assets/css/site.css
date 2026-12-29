@@ -6,7 +6,7 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #121212; --ink: #ececec; --soft: #a8a8a8; --line: #383838;
+  --bg: #000; --ink: #fff; --soft: #b0b0b0; --line: #404040;
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -23,9 +23,10 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Frame */
 .site-header, main, .site-footer { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
-.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 32px; padding-block: 22px; }
+.site-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding-block: 22px; }
 .site-header a { text-decoration: none; padding: 6px 0; }
-.site-name { font-weight: 600; }
+.site-name { font-weight: 600; margin-right: auto; }
+#themeToggle { padding: 6px 0; min-width: 40px; text-align: right; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-decoration-color: currentColor; }
 .intro { padding: 72px 0 64px 220px; }
@@ -42,7 +43,6 @@ h1.visually-hidden + .section { margin-top: 28px; }
 .prose p + p { margin-top: 12px; }
 .note { color: var(--soft); font-size: 14.5px; max-width: 72ch; margin-bottom: 22px; }
 .site-footer { display: flex; flex-wrap: wrap; gap: 4px 20px; border-top: 1px solid var(--ink); padding-block: 22px 40px; color: var(--soft); font-size: 14px; max-width: 1032px; padding-inline: 0; }
-.site-footer button { font-size: 14px; padding: 0; color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 
 /* Shared pieces */
 .links, .pub-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 14px; }
@@ -116,6 +116,10 @@ details .rows > li:first-child { border-top: 1px solid var(--line); padding-top:
   .section > h2 { position: static; font-size: 20px; }
 }
 @media (max-width: 1080px) { .site-footer { margin-inline: 24px; } }
+/* Small screens: name and theme switch on the first line, menu below */
+@media (max-width: 960px) {
+  .site-nav { order: 1; width: 100%; }
+}
 @media (max-width: 480px) {
   .site-nav { gap: 0 18px; }
   .site-header a { padding: 3px 0; }
