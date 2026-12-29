@@ -15,6 +15,16 @@
   ],
   "members": [
     {
+      "id": "person-1798580628041-qdsk5",
+      "name": "You?",
+      "position": "postdoc",
+      "positionType": "phd",
+      "current": true,
+      "photo": "https://etudestech.com/wp-content/uploads/2023/06/anonymous-scaled.jpeg",
+      "description": "Don't hesitate to contact us if you have a strong quantitative background and/or are interested in working at the intersection of theory and experiments, from mice to human intracranial recordings.",
+      "links": []
+    },
+    {
       "id": "person-1",
       "name": "Joao Barbosa",
       "position": "Group Leader",
@@ -237,16 +247,6 @@
           "url": "https://www.linkedin.com/in/gunescaginaydin/"
         }
       ]
-    },
-    {
-      "id": "person-1798580628041-qdsk5",
-      "name": "You?",
-      "position": "postdoc",
-      "positionType": "phd",
-      "current": true,
-      "photo": "https://etudestech.com/wp-content/uploads/2023/06/anonymous-scaled.jpeg",
-      "description": "Don't hesitate to contact us if you have a strong quantitative background and/or are interested in working at the intersection of theory and experiments, from mice to human intracranial recordings.",
-      "links": []
     }
   ]
 }
