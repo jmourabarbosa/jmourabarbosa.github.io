@@ -18,3 +18,19 @@
   });
   label();
 })();
+
+/* The header stays at the top while scrolling. Its height depends on how the menu
+   wraps, so publish it for the CSS offsets, and draw a line once content is under it. */
+(function () {
+  'use strict';
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  function measure() {
+    document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  }
+  function mark() { header.classList.toggle('is-scrolled', window.scrollY > 0); }
+  measure();
+  mark();
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(header);
+  window.addEventListener('scroll', mark, { passive: true });
+})();
