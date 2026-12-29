@@ -1,5 +1,30 @@
 [
   {
+    "id": "news-2026-neurips",
+    "date": "2026-12-09",
+    "content": "Joao attended <a href=\"https://neurips.cc/Conferences/2026\">NeurIPS 2026</a> in Paris."
+  },
+  {
+    "id": "news-2026-cosyne",
+    "date": "2026-12-01",
+    "content": "Lubna and Philipp got a poster accepted at <a href=\"https://www.cosyne.org/\">COSYNE 2027</a>, in Montréal (11–16 March 2027)."
+  },
+  {
+    "id": "news-2026-neuralnet",
+    "date": "2026-11-25",
+    "content": "Joao and Lubna gave a talk at <a href=\"https://neuralnet2026.sciencesconf.org/\">NeuralNet 2026</a>, Paris."
+  },
+  {
+    "id": "news-2026-zurich",
+    "date": "2026-11-20",
+    "content": "Joao gave a talk at the <a href=\"https://www.ini.uzh.ch/en/public/colloquia.html\">Institute of Neuroinformatics</a>, Zurich."
+  },
+  {
+    "id": "news-2026-pints",
+    "date": "2026-11-06",
+    "content": "Philipp gave a talk at <a href=\"https://pints.fr/program.html\">PINTS 2026</a>, Paris: “Distributed representations from local computations”."
+  },
+  {
     "id": "news-1790348013775-tdz4d",
     "date": "2026-09-01",
     "content": "Joao will speak at the <a href=\"https://csan2026.saneurociencias.org.ar/data-driven-approaches-to-understanding-mechanisms-of-brain-function/\">Society of Argentinian Neuroscience</a> about data-driven, multi-regional RNNs. "
