@@ -207,6 +207,16 @@
           "url": "https://scholar.google.com/citations?user=5084Rj8AAAAJ&hl=en"
         }
       ]
+    },
+    {
+      "id": "person-1798578051221-7tskk",
+      "name": "Aitor Morales-Gregorio",
+      "position": "postdoc",
+      "positionType": "phd",
+      "current": true,
+      "photo": "https://www.aitormg.eu/assets/img/profile.png",
+      "description": "",
+      "links": []
     }
   ]
 }
