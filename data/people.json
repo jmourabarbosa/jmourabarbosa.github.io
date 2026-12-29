@@ -31,7 +31,7 @@
       "positionType": "leader",
       "current": true,
       "photo": "/images/people/joao-barbosa.jpg",
-      "description": "Since 2025, I have been a Principal Investigator (INSERM) at the Neuromodulation Institute and NeuroSpin, Paris, where I lead a research group focused on computational neuroscience and machine learning approaches to understanding brain function.",
+      "description": "I have a background in computer science, a degree I pursued in Braga (U. Minho, Portugal) and in Amsterdam (UvA, Netherlands). This was later combined with a masters in bioinformatics in Bologna (UNIBO, Italy). During my masters I got fascinated by neurobiology and, after a gap year traveling through Central America, I decided to pursue a PhD in computational neuroscience. Under the supervision of <a href=\"https://braincircuitsbehavior.org/\">Albert Compte</a> (UB, Spain), I got interested in biophysical models of working memory bridging data across all scales (synaptic dynamics, spiking activity, EEG and behavior). During my postdoc under the supervision of <a href=\"https://lnc2.dec.ens.fr/en/member/655/srdjan-ostojic\">Srdjan Ostojic</a> (ENS, Paris) I shifted my interest towards flexible decision-making, and in particular how this cognitive feat engages a distributed network of interacting brain regions. I tackled these questions using normative and data-driven recurrent neural network models.",
       "links": [
         {
           "label": "About",
@@ -85,7 +85,7 @@
       "positionType": "phd",
       "current": true,
       "photo": "/images/people/lubna-abdul.jpg",
-      "description": "Lubna is in the third year of her PhD thesis. She studied Physics and Science Communication. She is analysing and modelling behavioral and neural data collected from monkeys while they perform context-dependent decision making tasks. Monkey data comes from <a href=\"https://ekmillerlab.mit.edu/earl-miller/\">Earl Miller lab</a>.",
+      "description": "I am a PhD student at GHU Paris and the Learning Planet Institute, with an interdisciplinary background in neuroscience, physics, and science communication. My previous work includes contributions to projects on decision-making, episodic inference modeling, and reinforcement learning. My current PhD research focuses on understanding the neural mechanisms underlying cognitive flexibility, particularly in schizophrenia, through computational models and cross-species studies. I am eager to contribute to impactful research that advances both scientific understanding and therapeutic approaches. In addition to my research, I am dedicated to science communication, working to make complex scientific concepts accessible to the public through outreach and educational initiatives that promote scientific literacy. Monkey data comes from <a href=\"https://ekmillerlab.mit.edu/earl-miller/\">Earl Miller lab</a>.",
       "links": [
         {
           "label": "linkedin",
@@ -115,7 +115,7 @@
       "positionType": "phd",
       "current": true,
       "photo": "/images/people/philipp-werthmann.jpg",
-      "description": "Philipp studied Physics and Neuroscience. He is working in data-driven RNN models of multi-regional recordings. Data comes from <a href=\"https://ekmillerlab.mit.edu/earl-miller/\">Earl Miller lab</a>.",
+      "description": "I am a PhD student under the supervision of Joao Barbosa and Srdjan Ostojic. My research focuses on understanding how interactions between brain regions support decision-making, and more broadly, how networks of relatively simple neurons give rise to complex computations and behaviors. Data comes from <a href=\"https://ekmillerlab.mit.edu/earl-miller/\">Earl Miller lab</a>.",
       "links": [
         {
           "label": "short talk",
@@ -130,7 +130,7 @@
       "positionType": "phd",
       "current": true,
       "photo": "/images/people/bruna-junqueira-lopes.jpg",
-      "description": "Bruna studied Computer Science. She is working on fusion of EEG and fMRI using multi modal deep learning techniques.",
+      "description": "I'm a computer scientist with background in AI and signal processing, but I am particularly interested in working with neural data and for neuroscience applications. I am currently a CIFRE PhD student with Joao Barbosa and YNeuro, working with simultaneous EEG and fMRI data and foundation models for aligning and distilling from different modalities.",
       "links": [
         {
           "label": "Google Scholar",
@@ -210,7 +210,7 @@
       "positionType": "engineer",
       "current": true,
       "photo": "/images/people/nico-policzer.jpg",
-      "description": "Nico studied Computer Science and is working on neuromodulated multi-region RNN.",
+      "description": "I have a background in neuroscience and computer science (University of British Columbia, Canada) and am particularly interested in machine learning approaches for analyzing and modelling neural activity. As a research engineer with Joao Barbosa, I will be using recurrent neural networks to study how neuromodulation shapes neural dynamics.",
       "links": [
         {
           "label": "google Scholar",
