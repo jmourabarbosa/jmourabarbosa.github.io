@@ -11,16 +11,6 @@
   // Cache for loaded data
   var dataCache = {};
 
-  // Re-init all interactive behaviors after dynamic rendering
-  function reinitBehaviors() {
-    if (typeof window.initCustomAccordion === 'function') {
-      window.initCustomAccordion();
-    }
-    if (typeof window.initFiltering === 'function') {
-      window.initFiltering();
-    }
-  }
-
   // --- localStorage bridge for CMS edits ---
   // GitHub Pages CDN takes 1-2 min to rebuild after a save.
   // We store edits in localStorage so they survive page refresh.
@@ -74,40 +64,6 @@
 
   window.ContentLoader.fetchData = fetchData;
 
-  window.ContentLoader.toggleResearchCard = function (element, event) {
-    var card = element && element.closest('.research-card');
-    if (!card) return;
-
-    var expandable = card.querySelector('.research-card__expandable');
-    if (!expandable) return;
-
-    if (event) {
-      var target = event.target;
-      if (target && target.closest && target.closest('a, button, .cms-edit-btn, .cms-delete-btn, .cms-add-btn')) return;
-
-      var selection = window.getSelection && window.getSelection();
-      if (selection && selection.toString().length > 0) return;
-
-      if (card.classList.contains('expanded') && target && target.closest && target.closest('.research-card__expandable')) return;
-    }
-
-    var isExpanded = card.classList.contains('expanded');
-    var toggleText = card.querySelector('.research-card__toggle-text');
-
-    if (isExpanded) {
-      card.classList.remove('expanded');
-      card.classList.add('collapsed');
-      expandable.classList.remove('expanded');
-      if (toggleText) toggleText.textContent = 'Expand for more details';
-      return;
-    }
-
-    card.classList.remove('collapsed');
-    card.classList.add('expanded');
-    expandable.classList.add('expanded');
-    if (toggleText) toggleText.textContent = 'Hide details';
-  };
-
   // Clear cache for a specific file (after editing)
   window.ContentLoader.clearCache = function (file) {
     delete dataCache[file];
@@ -121,469 +77,217 @@
   };
 
   // ============================================================
-  // NEWS RENDERER
+  // HELPERS
   // ============================================================
-  window.ContentLoader.renderNews = function (containerId) {
+  function isAdmin() { return !!(window.CMS && window.CMS.isAdmin); }
+
+  function addButton(label, fn) {
+    return isAdmin() ? '<button class="cms-add-btn" onclick="Editor.' + fn + '()">+ ' + label + '</button>' : '';
+  }
+
+  // Edit/delete buttons for one item, e.g. itemActions('Person', id)
+  function itemActions(type, id, onCard, extra) {
+    if (!isAdmin()) return '';
+    return '<div class="cms-item-actions' + (onCard ? ' cms-item-actions--card' : '') + '">' + (extra || '') +
+      '<button class="cms-edit-btn" onclick="Editor.edit' + type + '(\'' + id + '\')" title="Edit">&#9998;</button>' +
+      '<button class="cms-delete-btn" onclick="Editor.delete' + type + '(\'' + id + '\')" title="Delete">&times;</button></div>';
+  }
+
+  function titleLink(title, url) {
+    return url && url !== '#' ? '<a href="' + url + '">' + title + '</a>' : title;
+  }
+
+  function linkList(links) {
+    return (links || []).filter(function (l) { return l.url && l.url !== '#'; }).map(function (l) {
+      return '<a href="' + l.url + '">' + l.label.charAt(0).toUpperCase() + l.label.slice(1) + '</a>';
+    }).join(' ');
+  }
+
+  // Load a data file and put the HTML made from it in a container
+  function renderInto(containerId, file, build) {
     var container = document.getElementById(containerId);
     if (!container) return Promise.resolve();
-
-    return fetchData('news.json').then(function (news) {
-      var html = '';
-
-      // Sort by date descending (most recent first)
-      news.sort(function (a, b) {
-        return (b.date || '').localeCompare(a.date || '');
-      });
-
-      // Format ISO date to "Month YYYY"
-      var monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-      function formatDate(iso) {
-        var parts = iso.split('-');
-        var m = parseInt(parts[1], 10) - 1;
-        return monthNames[m] + ' ' + parts[0];
-      }
-
-      if (window.CMS && window.CMS.isAdmin) {
-        html += '<button class="cms-add-btn" onclick="Editor.addNews()">+ Add News</button>';
-      }
-
-      news.forEach(function (item) {
-        html += '<div class="author-news__item" data-id="' + item.id + '">';
-        if (window.CMS && window.CMS.isAdmin) {
-          html += '<div class="cms-item-actions">';
-          html += '<button class="cms-edit-btn" onclick="Editor.editNews(\'' + item.id + '\')" title="Edit">&#9998;</button>';
-          html += '<button class="cms-delete-btn" onclick="Editor.deleteNews(\'' + item.id + '\')" title="Delete">&times;</button>';
-          html += '</div>';
-        }
-        html += ' <span class="author-news__date">' + formatDate(item.date) + '</span>';
-        html += ' <span class="author-news__content">' + item.content + '</span>';
-        html += '</div>';
-      });
-
-      container.innerHTML = html;
+    return fetchData(file).then(function (data) {
+      container.innerHTML = build(data);
+      return container;
     });
-  };
-
-  // ============================================================
-  // RESEARCH RENDERER
-  // ============================================================
-  window.ContentLoader.renderResearch = function (containerId) {
-    var container = document.getElementById(containerId);
-    if (!container) return Promise.resolve();
-
-    return fetchData('research.json').then(function (data) {
-      var html = '';
-      var isAdmin = window.CMS && window.CMS.isAdmin;
-      var visibleCards = data.cards.filter(function (card) {
-        return card.visible !== false;
-      });
-      var hiddenCards = isAdmin ? data.cards.filter(function (card) {
-        return card.visible === false;
-      }) : [];
-
-      function shouldRenderResearchSectionTitle(title) {
-        if (!title) return false;
-        return title.trim().toLowerCase() !== 'motivation';
-      }
-
-      function renderResearchCard(card) {
-        var cardHtml = '';
-        var isVisible = card.visible !== false;
-        var alwaysVisibleSection = card.sections && card.sections.length ? card.sections[0] : null;
-        var expandableSections = card.sections && card.sections.length > 1 ? card.sections.slice(1) : [];
-        var startsExpanded = expandableSections.length === 0;
-
-        cardHtml += '<div class="research-card ' + (startsExpanded ? 'expanded' : 'collapsed') + (!isVisible && isAdmin ? ' research-card--hidden' : '') + '" data-id="' + card.id + '"' + (expandableSections.length ? ' onclick="ContentLoader.toggleResearchCard(this, event)"' : '') + '>';
-        cardHtml += '<div class="research-card__header">';
-        cardHtml += '<h2 class="research-card__title">' + card.title;
-        if (!isVisible && isAdmin) {
-          cardHtml += ' <span class="research-card__status">(Hidden)</span>';
-        }
-        cardHtml += '</h2>';
-        if (isAdmin) {
-          cardHtml += '<button class="cms-edit-btn cms-edit-btn--header" onclick="event.stopPropagation(); Editor.toggleResearchVisibility(\'' + card.id + '\')" title="' + (isVisible ? 'Hide from public page' : 'Show on public page') + '">' + (isVisible ? 'Hide' : 'Show') + '</button>';
-          cardHtml += '<button class="cms-edit-btn cms-edit-btn--header" onclick="event.stopPropagation(); Editor.editResearch(\'' + card.id + '\')" title="Edit">&#9998;</button>';
-          cardHtml += '<button class="cms-delete-btn cms-delete-btn--header" onclick="event.stopPropagation(); Editor.deleteResearch(\'' + card.id + '\')" title="Delete">&times;</button>';
-        }
-        cardHtml += '</div>';
-
-        if (alwaysVisibleSection) {
-          cardHtml += '<div class="research-card__section">';
-          if (shouldRenderResearchSectionTitle(alwaysVisibleSection.title)) {
-            cardHtml += '<h3 class="research-card__section-title">' + alwaysVisibleSection.title + '</h3>';
-          }
-          cardHtml += '<div class="research-card__content">' + alwaysVisibleSection.content + '</div>';
-          cardHtml += '</div>';
-        }
-
-        if (expandableSections.length) {
-          cardHtml += '<div class="research-card__toggle">';
-          cardHtml += '<span class="research-card__toggle-text">Expand for more details</span>';
-          cardHtml += '</div>';
-        }
-
-        cardHtml += '<div class="research-card__expandable' + (startsExpanded ? ' expanded' : '') + '">';
-
-        expandableSections.forEach(function (section) {
-          cardHtml += '<div class="research-card__section">';
-          if (shouldRenderResearchSectionTitle(section.title)) {
-            cardHtml += '<h3 class="research-card__section-title">' + section.title + '</h3>';
-          }
-          cardHtml += '<div class="research-card__content">' + section.content + '</div>';
-          cardHtml += '</div>';
-        });
-
-        cardHtml += '</div></div>';
-        return cardHtml;
-      }
-
-      if (isAdmin) {
-        html += '<button class="cms-add-btn" onclick="Editor.addResearch()">+ Add Research Topic</button>';
-      }
-
-      visibleCards.forEach(function (card) {
-        html += renderResearchCard(card);
-      });
-
-      if (isAdmin && hiddenCards.length) {
-        html += '<div class="research-hidden-admin">';
-        html += '<h3 class="research-hidden-admin__title">Hidden research topics</h3>';
-        hiddenCards.forEach(function (card) {
-          html += renderResearchCard(card);
-        });
-        html += '</div>';
-      }
-
-      container.innerHTML = html;
-
-      reinitBehaviors();
-    });
-  };
-
-  // ============================================================
-  // PUBLICATIONS RENDERER
-  // ============================================================
-  window.ContentLoader.renderPublications = function (containerId) {
-    var container = document.getElementById(containerId);
-    if (!container) return Promise.resolve();
-
-    return fetchData('publications.json').then(function (data) {
-      var html = '';
-
-      if (window.CMS && window.CMS.isAdmin) {
-        html += '<button class="cms-add-btn" onclick="Editor.addPublication()">+ Add Publication</button>';
-      }
-
-      // Render publication type filter tabs
-      if (data.filterTabs && data.filterTabs.length) {
-        html += '<div class="filter-tabs publications-filter">';
-        data.filterTabs.forEach(function (tab, i) {
-          html += '<button class="filter-tab' + (i === 0 ? ' active' : '') + '" data-filter="' + tab.filter + '">';
-          html += tab.label;
-          if (tab.count != null) html += ' <span class="count">' + tab.count + '</span>';
-          html += '</button>';
-        });
-        html += '</div>';
-      }
-
-      // Render keyword filter tabs
-      if (data.keywordTabs && data.keywordTabs.length) {
-        html += '<div class="filter-tabs keywords-filter">';
-        data.keywordTabs.forEach(function (tab, i) {
-          html += '<button class="filter-tab keyword-tab' + (i === 0 ? ' active' : '') + '" data-filter="' + tab.filter + '">';
-          html += tab.label;
-          if (tab.count != null) html += ' <span class="count">' + tab.count + '</span>';
-          html += '</button>';
-        });
-        html += '</div>';
-      }
-
-      data.sections.forEach(function (section) {
-        html += '<div class="publications-section">';
-        html += '<h2 class="publications-section__title">' + section.title + '</h2>';
-        html += '<div class="publications-grid">';
-
-        section.publications.forEach(function (pub) {
-          html += '<div class="publication-item" data-categories="' + pub.categories + '" data-id="' + pub.id + '">';
-
-          if (window.CMS && window.CMS.isAdmin) {
-            html += '<div class="cms-item-actions">';
-            html += '<button class="cms-edit-btn" onclick="Editor.editPublication(\'' + pub.id + '\')" title="Edit">&#9998;</button>';
-            html += '<button class="cms-delete-btn" onclick="Editor.deletePublication(\'' + pub.id + '\')" title="Delete">&times;</button>';
-            html += '</div>';
-          }
-
-          html += '<h3 class="publication-item__title">';
-          if (pub.url) {
-            html += ' <a href="' + pub.url + '">' + pub.title + '</a>';
-          } else {
-            html += ' ' + pub.title;
-          }
-          html += '</h3>';
-          html += '<div class="publication-item__authors">' + pub.authors + '</div>';
-          html += '<div class="publication-item__journal">' + pub.journal + '</div>';
-
-          if (pub.tags && pub.tags.length) {
-            html += '<div class="publication-item__tags">';
-            pub.tags.forEach(function (tag) {
-              html += ' <span class="tag" data-tag="' + tag.key + '">' + tag.label + '</span>';
-            });
-            html += '</div>';
-          }
-
-          if (pub.links && pub.links.length) {
-            html += '<div class="publication-item__links">';
-            pub.links.forEach(function (link) {
-              html += ' <a href="' + link.url + '" class="publication-link">' + link.label + '</a>';
-            });
-            html += '</div>';
-          }
-
-          html += '</div>';
-        });
-
-        html += '</div></div>';
-      });
-
-      container.innerHTML = html;
-
-      reinitBehaviors();
-    });
-  };
-
-  // ============================================================
-  // PEOPLE RENDERER
-  // ============================================================
-  window.ContentLoader.renderPeople = function (containerId) {
-    var container = document.getElementById(containerId);
-    if (!container) return Promise.resolve();
-
-    return fetchData('people.json').then(function (data) {
-      var html = '';
-      var currentMembers = data.members.filter(function (m) { return m.current; });
-      var alumni = data.members.filter(function (m) { return !m.current; });
-
-      if (window.CMS && window.CMS.isAdmin) {
-        html += '<button class="cms-add-btn" onclick="Editor.addPerson()">+ Add Person</button>';
-      }
-
-      // Render filter tabs (Current / Alumni)
-      if (data.filterTabs && data.filterTabs.length) {
-        html += '<div class="filter-tabs people-filter">';
-        data.filterTabs.forEach(function (tab, i) {
-          html += '<button class="filter-tab' + (i === 0 ? ' active' : '') + '" data-filter="' + tab.filter + '">';
-          html += tab.label;
-          html += '</button>';
-        });
-        html += '</div>';
-      }
-
-      // Current members - single column, always open
-      html += '<div class="people-list" data-section="current">';
-      currentMembers.forEach(function (person) {
-        html += renderPersonCard(person, false);
-      });
-      html += '</div>';
-
-      // Alumni section
-      if (alumni.length > 0) {
-        html += '<div class="people-list alumni-section" data-section="alumni">';
-        alumni.forEach(function (person) {
-          html += renderPersonCard(person, true);
-        });
-        html += '</div>';
-      }
-
-      container.innerHTML = html;
-
-      // Filter tab logic
-      var tabs = container.querySelectorAll('.filter-tab');
-      var currentSection = container.querySelector('[data-section="current"]');
-      var alumniSection = container.querySelector('[data-section="alumni"]');
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          tabs.forEach(function (t) { t.classList.remove('active'); });
-          tab.classList.add('active');
-          var filter = tab.getAttribute('data-filter');
-          if (filter === 'current') {
-            if (currentSection) currentSection.style.display = '';
-            if (alumniSection) alumniSection.style.display = 'none';
-          } else if (filter === 'alumni') {
-            if (currentSection) currentSection.style.display = 'none';
-            if (alumniSection) alumniSection.style.display = '';
-          }
-        });
-      });
-      // Default: show current, hide alumni
-      if (alumniSection) alumniSection.style.display = 'none';
-    });
-  };
-
-  function renderPersonCard(person, isAlumni) {
-    var html = '<div class="person-card expanded' + (isAlumni ? ' alumni-card' : '') + '" data-position="' + person.positionType + '" data-current="' + person.current + '" data-id="' + person.id + '">';
-    var aboutLink = null;
-
-    if (person.links && person.links.length) {
-      aboutLink = person.links.find(function (link) {
-        return link.label === 'About' && link.url === '/about/';
-      });
-    }
-
-    if (person.photo) {
-      html += '<div class="person-card__avatar person-card__avatar--large">';
-      html += ' <img src="' + person.photo + '" alt="' + person.name + '" class="person-card__image" />';
-      html += '</div>';
-    }
-
-    html += '<div class="person-card__body">';
-    html += '<h3 class="person-card__name">';
-    if (aboutLink) {
-      html += '<a href="' + aboutLink.url + '">' + person.name + '</a>';
-    } else {
-      html += person.name;
-    }
-    html += ' <span class="person-card__label' + (isAlumni ? ' alumni' : '') + '">' + person.position + '</span>';
-    html += '</h3>';
-    html += '<p class="person-card__position' + (isAlumni ? ' alumni' : '') + '">' + person.position + '</p>';
-
-    if (window.CMS && window.CMS.isAdmin) {
-      html += '<div class="cms-item-actions cms-item-actions--card">';
-      html += '<button class="cms-edit-btn" onclick="event.stopPropagation(); Editor.editPerson(\'' + person.id + '\')" title="Edit">&#9998;</button>';
-      html += '<button class="cms-delete-btn" onclick="event.stopPropagation(); Editor.deletePerson(\'' + person.id + '\')" title="Delete">&times;</button>';
-      html += '</div>';
-    }
-
-    if (person.description) {
-      html += '<div class="person-card__description">' + person.description + '</div>';
-    }
-    if (person.links && person.links.length) {
-      html += '<div class="person-card__links">';
-      person.links.forEach(function (link) {
-        html += ' <a href="' + link.url + '" class="person-link">' + link.label + '</a>';
-      });
-      html += '</div>';
-    }
-    html += '</div>'; // body
-
-    html += '</div>';
-    return html;
   }
 
   // ============================================================
-  // TEACHING RENDERER
+  // NEWS
   // ============================================================
-  window.ContentLoader.renderTeaching = function (containerId) {
-    var container = document.getElementById(containerId);
-    if (!container) return Promise.resolve();
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var RECENT_NEWS = 5;
 
-    return fetchData('teaching.json').then(function (data) {
-      var html = '';
+  window.ContentLoader.renderNews = function (containerId) {
+    return renderInto(containerId, 'news.json', function (news) {
+      news.sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
 
-      if (window.CMS && window.CMS.isAdmin) {
-        html += '<button class="cms-add-btn" onclick="Editor.addTeaching()">+ Add Teaching Item</button>';
+      function list(items) {
+        return '<ul class="rows">' + items.map(function (item) {
+          var d = (item.date || '').split('-');
+          return '<li data-id="' + item.id + '"><time>' + (MONTHS[d[1] - 1] || '') + ' ' + d[0] + '</time>' +
+            '<div>' + item.content + ' ' + itemActions('News', item.id) + '</div></li>';
+        }).join('') + '</ul>';
       }
 
-      html += '<div class="teaching-columns">';
-
-      data.columns.forEach(function (column) {
-        html += '<div class="teaching-column">';
-        html += '<h2 class="teaching-column__title">' + column.title + '</h2>';
-        html += '<div class="teaching-grid">';
-
-        column.items.forEach(function (item) {
-          html += '<div class="teaching-card expanded" data-id="' + item.id + '">';
-          html += '<div class="teaching-card__header">';
-          html += '<h3 class="teaching-card__title">';
-          if (item.url && item.url !== '#') {
-            html += ' <a href="' + item.url + '">' + item.title + '</a>';
-          } else {
-            html += item.title;
-          }
-          html += '</h3>';
-          html += '<span class="teaching-card__type">' + item.type + '</span>';
-
-          if (window.CMS && window.CMS.isAdmin) {
-            html += '<div class="cms-item-actions cms-item-actions--card">';
-            html += '<button class="cms-edit-btn" onclick="event.stopPropagation(); Editor.editTeaching(\'' + item.id + '\')" title="Edit">&#9998;</button>';
-            html += '<button class="cms-delete-btn" onclick="event.stopPropagation(); Editor.deleteTeaching(\'' + item.id + '\')" title="Delete">&times;</button>';
-            html += '</div>';
-          }
-
-          html += '</div>'; // header
-
-          html += '<div class="teaching-card__content">';
-          html += '<p>' + item.summary + '</p>';
-          html += '<div class="teaching-card__meta">';
-          html += ' <span class="teaching-card__venue">' + item.venue + '</span>';
-          html += '</div></div>';
-
-          html += '<div class="teaching-card__details">' + item.details + '</div>';
-
-          html += '</div>'; // teaching-card
-        });
-
-        html += '</div></div>'; // teaching-grid, teaching-column
-      });
-
-      html += '</div>'; // teaching-columns
-
-      container.innerHTML = html;
-
-      reinitBehaviors();
+      var older = news.slice(RECENT_NEWS);
+      return addButton('Add News', 'addNews') + list(news.slice(0, RECENT_NEWS)) +
+        (older.length ? '<details><summary>Older news</summary>' + list(older) + '</details>' : '');
     });
   };
 
   // ============================================================
-  // COMMUNITY RENDERER
+  // RESEARCH
   // ============================================================
-  window.ContentLoader.renderCommunity = function (containerId) {
-    var container = document.getElementById(containerId);
-    if (!container) return Promise.resolve();
+  window.ContentLoader.renderResearch = function (containerId) {
+    return renderInto(containerId, 'research.json', function (data) {
+      function sentenceCase(t) { return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase(); }
 
-    return fetchData('community.json').then(function (data) {
-      var html = '';
-
-      if (window.CMS && window.CMS.isAdmin) {
-        html += '<button class="cms-add-btn" onclick="Editor.addCommunity()">+ Add Community Item</button>';
+      // The first section of a topic is always shown; the rest opens on click
+      function topic(card) {
+        var visible = card.visible !== false;
+        var sections = card.sections || [];
+        var toggle = '<button class="cms-edit-btn" onclick="Editor.toggleResearchVisibility(\'' + card.id + '\')">' + (visible ? 'Hide' : 'Show') + '</button>';
+        return '<article class="topic' + (visible ? '' : ' topic--hidden') + '" data-id="' + card.id + '">' +
+          '<h3>' + card.title + (visible ? '' : ' (hidden)') + '</h3>' + itemActions('Research', card.id, false, toggle) +
+          (sections[0] ? '<div>' + sections[0].content + '</div>' : '') +
+          (sections.length > 1 ? '<details><summary>Read more</summary><div class="details-body">' +
+            sections.slice(1).map(function (s) {
+              return (s.title ? '<h4>' + sentenceCase(s.title) + '</h4>' : '') + '<div>' + s.content + '</div>';
+            }).join('') + '</div></details>' : '') +
+          '</article>';
       }
 
-      data.cards.forEach(function (card) {
-        html += '<div class="community-card expanded" data-id="' + card.id + '">';
-        html += '<div class="community-card__header">';
-        html += '<h2 class="community-card__title">' + card.title + '</h2>';
+      var shown = data.cards.filter(function (c) { return c.visible !== false; });
+      var hidden = isAdmin() ? data.cards.filter(function (c) { return c.visible === false; }) : [];
+      return addButton('Add Research Topic', 'addResearch') + shown.concat(hidden).map(topic).join('');
+    });
+  };
 
-        if (window.CMS && window.CMS.isAdmin) {
-          html += '<div class="cms-item-actions cms-item-actions--card">';
-          html += '<button class="cms-edit-btn" onclick="event.stopPropagation(); Editor.editCommunity(\'' + card.id + '\')" title="Edit">&#9998;</button>';
-          html += '<button class="cms-delete-btn" onclick="event.stopPropagation(); Editor.deleteCommunity(\'' + card.id + '\')" title="Delete">&times;</button>';
-          html += '</div>';
-        }
+  // ============================================================
+  // PUBLICATIONS
+  // ============================================================
+  window.ContentLoader.renderPublications = function (containerId) {
+    return renderInto(containerId, 'publications.json', function (data) {
+      var topics = data.keywordTabs || [];
 
-        html += '</div>'; // header
+      // Match on category or tag, by key or label, so hand-typed tags like "M/EEG" also count
+      function topicsOf(pub) {
+        var own = (pub.categories || '').split(' ');
+        (pub.tags || []).forEach(function (t) { own.push(t.key, t.label); });
+        return topics.filter(function (t) {
+          return own.indexOf(t.filter) !== -1 || own.indexOf(t.label) !== -1;
+        }).map(function (t) { return t.filter; }).join(' ');
+      }
 
-        html += '<div class="community-card__expandable expanded">';
-        if (card.image) {
-          html += '<img src="' + card.image + '" alt="' + (card.imageAlt || '') + '" class="community-card__image" />';
-        }
-        html += '<div class="community-card__content">' + card.content + '</div>';
-        if (card.organizers) {
-          html += '<div class="community-card__meta"><strong>Organizers:</strong> ' + card.organizers + '</div>';
-        }
-        if (card.links && card.links.length) {
-          html += '<div class="community-card__links">';
-          card.links.forEach(function (link) {
-            html += '<a href="' + link.url + '" class="community-link">' + link.label + '</a>';
+      return addButton('Add Publication', 'addPublication') +
+        '<div class="filter" role="group" aria-label="Filter by topic">' + topics.map(function (t, i) {
+          return '<button type="button" data-filter="' + t.filter + '" aria-pressed="' + (i === 0) + '">' + t.label + '</button>';
+        }).join('') + '</div>' +
+        data.sections.map(function (section) {
+          return '<div class="group"><h3 class="sub">' + section.title + '</h3>' + section.publications.map(function (pub) {
+            return '<article class="pub" data-id="' + pub.id + '" data-topics="' + topicsOf(pub) + '">' +
+              '<h4>' + titleLink(pub.title, pub.url) + '</h4>' +
+              '<p>' + pub.authors + '</p>' +
+              '<p class="pub-meta"><span>' + pub.journal + '</span> ' + linkList(pub.links) + '</p>' +
+              itemActions('Publication', pub.id) + '</article>';
+          }).join('') + '</div>';
+        }).join('');
+    }).then(function (container) {
+      if (!container) return;
+      var buttons = container.querySelectorAll('.filter button');
+      buttons.forEach(function (btn, i) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+          container.querySelectorAll('.group').forEach(function (group) {
+            var any = false;
+            group.querySelectorAll('.pub').forEach(function (pub) {
+              // The first button is "All"
+              pub.hidden = i !== 0 && pub.dataset.topics.split(' ').indexOf(btn.dataset.filter) === -1;
+              any = any || !pub.hidden;
+            });
+            group.hidden = !any;
           });
-          html += '</div>';
-        }
-        html += '</div>'; // expandable
-
-        html += '</div>'; // community-card
+        });
       });
+    });
+  };
 
-      container.innerHTML = html;
+  // ============================================================
+  // PEOPLE
+  // ============================================================
+  window.ContentLoader.renderPeople = function (containerId) {
+    return renderInto(containerId, 'people.json', function (data) {
+      function member(p) {
+        return '<article class="person" data-id="' + p.id + '">' +
+          (p.photo ? '<img src="' + p.photo + '" alt="' + p.name + '" width="480" height="480" loading="lazy">' : '') +
+          itemActions('Person', p.id, true) +
+          '<h3>' + p.name + '</h3><p class="position">' + p.position + '</p>' +
+          (p.description ? '<div class="bio">' + p.description + '</div>' : '') +
+          '<p class="links">' + linkList(p.links) + '</p></article>';
+      }
 
-      reinitBehaviors();
+      function alumnus(p) {
+        return '<li data-id="' + p.id + '"><b>' + p.name + '</b>' +
+          '<span class="position">' + p.position.replace(/^Former /, '') + '</span>' +
+          '<span class="links">' + linkList(p.links) + itemActions('Person', p.id) + '</span></li>';
+      }
+
+      var current = data.members.filter(function (m) { return m.current; });
+      var alumni = data.members.filter(function (m) { return !m.current; });
+      return addButton('Add Person', 'addPerson') +
+        '<div class="people">' + current.map(member).join('') + '</div>' +
+        (alumni.length ? '<h3 class="sub">Alumni</h3><ul class="alumni">' + alumni.map(alumnus).join('') + '</ul>' : '');
+    });
+  };
+
+  // ============================================================
+  // TEACHING
+  // ============================================================
+  window.ContentLoader.renderTeaching = function (containerId) {
+    return renderInto(containerId, 'teaching.json', function (data) {
+      return addButton('Add Teaching Item', 'addTeaching') + data.columns.map(function (column) {
+        return '<div class="group"><h3 class="sub">' + column.title + '</h3>' + column.items.map(function (item) {
+          return '<article class="pub" data-id="' + item.id + '"><h4>' + titleLink(item.title, item.url) + '</h4>' +
+            '<p>' + item.summary + '</p>' +
+            '<p class="pub-meta"><span>' + item.type + ', ' + item.venue + '</span></p>' +
+            (item.details ? '<details><summary>Content</summary><div class="details-body">' + item.details + '</div></details>' : '') +
+            itemActions('Teaching', item.id) + '</article>';
+        }).join('') + '</div>';
+      }).join('');
+    });
+  };
+
+  // ============================================================
+  // COMMUNITY
+  // ============================================================
+  window.ContentLoader.renderCommunity = function (containerId) {
+    return renderInto(containerId, 'community.json', function (data) {
+      return addButton('Add Community Item', 'addCommunity') + data.cards.map(function (card) {
+        return '<article class="topic" data-id="' + card.id + '">' +
+          (card.image ? '<img src="' + card.image + '" alt="' + (card.imageAlt || '') + '">' : '') +
+          '<h3>' + card.title + '</h3>' + itemActions('Community', card.id) +
+          '<div>' + card.content + '</div>' +
+          (card.organizers ? '<p class="organizers">Organizers: ' + card.organizers + '</p>' : '') +
+          '<p class="links">' + linkList(card.links) + '</p></article>';
+      }).join('');
+    });
+  };
+
+  // ============================================================
+  // PAGE
+  // ============================================================
+  // Fill every section present on the page, then go to the #section in the
+  // address, which the browser could not reach while the page was still empty
+  window.ContentLoader.renderPage = function () {
+    var CL = window.ContentLoader;
+    return Promise.all([
+      CL.renderNews('cms-news'), CL.renderResearch('cms-research'), CL.renderPeople('cms-people'),
+      CL.renderPublications('cms-publications'), CL.renderTeaching('cms-teaching'), CL.renderCommunity('cms-community')
+    ]).then(function () {
+      var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
     });
   };
 

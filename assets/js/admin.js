@@ -29,8 +29,7 @@
       window.CMS.isAdmin = true;
       document.body.classList.add('cms-admin');
     }
-    renderNavAuthLink();
-    renderFooterLogout();
+    renderFooterAuthLink();
   };
 
   // --- Login ---
@@ -164,15 +163,12 @@
     return window.CMS.writeFile(path, content, message);
   };
 
-  // --- UI: Login/Logout link in navigation bar ---
-  function renderNavAuthLink() {
-    var nav = document.querySelector('.greedy-nav .visible-links');
-    if (!nav) return;
+  // --- UI: Login/Logout link in the footer ---
+  function renderFooterAuthLink() {
+    var footer = document.querySelector('.site-footer');
+    if (!footer) return;
 
-    var li = document.createElement('li');
-    li.className = 'masthead__menu-item';
     var link = document.createElement('a');
-
     if (window.CMS.isAdmin) {
       link.href = '#';
       link.textContent = 'Logout';
@@ -184,27 +180,6 @@
       link.href = '/login/';
       link.textContent = 'Login';
     }
-
-    li.appendChild(link);
-    nav.appendChild(li);
-  }
-
-  // --- UI: Logout link in footer (only when logged in) ---
-  function renderFooterLogout() {
-    if (!window.CMS.isAdmin) return;
-    var footer = document.querySelector('.page__footer-copyright');
-    if (!footer) return;
-
-    var sep = document.createTextNode(' | ');
-    var link = document.createElement('a');
-    link.href = '#';
-    link.textContent = 'Logout';
-    link.style.cursor = 'pointer';
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      window.CMS.logout();
-    });
-    footer.appendChild(sep);
     footer.appendChild(link);
   }
 

@@ -29,7 +29,6 @@ body.cms-admin .cms-logout-btn {
   padding: 2px 6px;
   margin-left: 8px;
   opacity: 0.4;
-  transition: opacity 0.2s;
 }
 
 .cms-admin-btn:hover {
@@ -42,50 +41,46 @@ body.cms-admin .cms-logout-btn {
 
 .cms-logout-btn {
   font-size: 0.75rem;
-  color: var(--primary-color, #333);
+  color: var(--ink);
 }
 
 /* --- Add button --- */
 .cms-add-btn {
-  background: #2563eb;
-  color: #fff;
+  background: var(--ink);
+  color: var(--bg);
   border: none;
   padding: 6px 14px;
-  border-radius: 6px;
   font-size: 0.85rem;
   cursor: pointer;
   margin-bottom: 12px;
-  transition: background 0.2s;
   align-items: center;
   gap: 4px;
 }
 
 .cms-add-btn:hover {
-  background: #1d4ed8;
+  background: var(--soft);
 }
 
 /* --- Edit / Delete buttons --- */
 .cms-edit-btn,
 .cms-delete-btn {
   background: none;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--line);
   padding: 2px 6px;
-  border-radius: 4px;
   cursor: pointer;
   font-size: 0.75rem;
   line-height: 1;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s;
 }
 
 .cms-edit-btn {
-  color: #2563eb;
+  color: var(--ink);
 }
 
 .cms-edit-btn:hover {
-  background: #eff6ff;
-  border-color: #2563eb;
+  background: none;
+  border-color: var(--ink);
 }
 
 .cms-delete-btn {
@@ -93,7 +88,7 @@ body.cms-admin .cms-logout-btn {
 }
 
 .cms-delete-btn:hover {
-  background: #fef2f2;
+  background: none;
   border-color: #dc2626;
 }
 
@@ -122,10 +117,14 @@ body.cms-admin .cms-item-actions {
   z-index: 2;
 }
 
-/* Make cards position relative for absolute action buttons */
-body.cms-admin .person-card,
-body.cms-admin .author-news__item {
+/* Room for the absolutely placed buttons */
+body.cms-admin .person,
+body.cms-admin .pub,
+body.cms-admin .topic {
   position: relative;
+}
+body.cms-admin .cms-item-actions--card {
+  background: var(--bg);
 }
 
 /* --- Modal overlay --- */
@@ -145,14 +144,12 @@ body.cms-admin .author-news__item {
 
 /* --- Modal --- */
 .cms-modal {
-  background: #fff;
-  border-radius: 12px;
+  background: var(--bg);
   padding: 28px 32px;
   max-width: 480px;
   width: 100%;
   max-height: 85vh;
   overflow-y: auto;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
 .cms-modal--editor {
@@ -163,20 +160,19 @@ body.cms-admin .author-news__item {
   margin: 0 0 12px 0;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #111;
+  color: var(--ink);
 }
 
 .cms-modal__desc {
   margin: 0 0 16px 0;
   font-size: 0.9rem;
-  color: #555;
+  color: var(--soft);
   line-height: 1.5;
 }
 
 .cms-modal__desc code {
-  background: #f3f4f6;
+  background: none;
   padding: 1px 5px;
-  border-radius: 3px;
   font-size: 0.85rem;
 }
 
@@ -190,7 +186,7 @@ body.cms-admin .author-news__item {
   justify-content: flex-end;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--line);
 }
 
 /* --- Form fields --- */
@@ -203,29 +199,28 @@ body.cms-admin .author-news__item {
   margin-bottom: 4px;
   font-size: 0.85rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--ink);
 }
 
 .cms-field label small {
   font-weight: 400;
-  color: #9ca3af;
+  color: var(--soft);
 }
 
 .cms-input {
   width: 100%;
   padding: 8px 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  border: 1px solid var(--line);
   font-size: 0.9rem;
   font-family: inherit;
+  background: var(--bg);
+  color: var(--ink);
   box-sizing: border-box;
-  transition: border-color 0.15s;
 }
 
 .cms-input:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: var(--ink);
 }
 
 .cms-textarea {
@@ -248,10 +243,8 @@ body.cms-admin .author-news__item {
 .cms-btn {
   padding: 8px 16px;
   border: none;
-  border-radius: 6px;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.15s;
   font-family: inherit;
 }
 
@@ -261,31 +254,32 @@ body.cms-admin .author-news__item {
 }
 
 .cms-btn--primary {
-  background: #2563eb;
-  color: #fff;
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .cms-btn--primary:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: var(--soft);
 }
 
 .cms-btn--secondary {
-  background: #f3f4f6;
-  color: #374151;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
 }
 
 .cms-btn--secondary:hover {
-  background: #e5e7eb;
+  background: var(--line);
 }
 
 .cms-btn--danger {
-  background: #fef2f2;
+  background: none;
   color: #dc2626;
-  border: 1px solid #fecaca;
+  border: 1px solid #dc2626;
 }
 
 .cms-btn--danger:hover {
-  background: #fee2e2;
+  background: none;
 }
 
 .cms-btn--small {
@@ -302,10 +296,9 @@ body.cms-admin .author-news__item {
 /* --- Error --- */
 .cms-error {
   color: #dc2626;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  background: none;
+  border: 1px solid #dc2626;
   padding: 8px 12px;
-  border-radius: 6px;
   font-size: 0.85rem;
   margin-top: 8px;
 }
@@ -313,11 +306,10 @@ body.cms-admin .author-news__item {
 /* --- Section groups (research sections) --- */
 .cms-section-group,
 .cms-link-group {
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border: 1px solid var(--line);
   padding: 12px;
   margin-bottom: 10px;
-  background: #fafbfc;
+  background: none;
 }
 
 .cms-section-group__header {
@@ -330,7 +322,7 @@ body.cms-admin .author-news__item {
 .cms-field-group-title {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--ink);
   margin: 8px 0;
 }
 
@@ -339,54 +331,6 @@ body.cms-admin .author-news__item {
   gap: 6px;
   align-items: center;
   padding: 8px;
-}
-
-/* --- Dark mode overrides --- */
-[data-theme="dark"] .cms-modal,
-.dark-mode .cms-modal {
-  background: #1f2937;
-  color: #f9fafb;
-}
-
-[data-theme="dark"] .cms-modal__title,
-.dark-mode .cms-modal__title {
-  color: #f9fafb;
-}
-
-[data-theme="dark"] .cms-modal__desc,
-.dark-mode .cms-modal__desc {
-  color: #d1d5db;
-}
-
-[data-theme="dark"] .cms-input,
-.dark-mode .cms-input {
-  background: #374151;
-  border-color: #4b5563;
-  color: #f9fafb;
-}
-
-[data-theme="dark"] .cms-field label,
-.dark-mode .cms-field label {
-  color: #d1d5db;
-}
-
-[data-theme="dark"] .cms-section-group,
-[data-theme="dark"] .cms-link-group,
-.dark-mode .cms-section-group,
-.dark-mode .cms-link-group {
-  background: #374151;
-  border-color: #4b5563;
-}
-
-[data-theme="dark"] .cms-modal__actions,
-.dark-mode .cms-modal__actions {
-  border-top-color: #4b5563;
-}
-
-[data-theme="dark"] .cms-btn--secondary,
-.dark-mode .cms-btn--secondary {
-  background: #374151;
-  color: #d1d5db;
 }
 
 /* --- Responsive --- */
