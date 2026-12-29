@@ -1,12 +1,12 @@
-/* Site design: black text on white, hairline rules, square corners.
+/* Site design: white text on black (or black on white, by the header switch), hairline rules, square corners.
    Section names sit in the left margin; content sits on the right. */
 :root {
-  color-scheme: light;
-  --bg: #fff; --ink: #161616; --soft: #595959; --line: #d9d9d9;
-}
-:root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #000; --ink: #fff; --soft: #b0b0b0; --line: #404040;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fff; --ink: #161616; --soft: #595959; --line: #d9d9d9;
 }
 
 * { box-sizing: border-box; min-width: 0; }
