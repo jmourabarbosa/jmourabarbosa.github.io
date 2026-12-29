@@ -88,7 +88,7 @@
       "name": "Kaleab Belay",
       "position": "Research Engineer",
       "positionType": "engineer",
-      "current": true,
+      "current": false,
       "photo": "/images/people/kaleab-belay.jpg",
       "description": "<strong>Co-supervised with Nikolas Karalis</strong><br /> Kaleab studied Computer Science and Machine learning. He is working in data-driven RNN models of neuromodulators. Data comes from <a href=\"https://www.neuronaldynamics.eu/team/nikolas\">Nikolas Karalis lab</a>.",
       "links": [
