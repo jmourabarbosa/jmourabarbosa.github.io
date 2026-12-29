@@ -57,6 +57,10 @@ body.cms-admin .cms-logout-btn {
   gap: 4px;
 }
 
+.cms-add-btn--after {
+  margin-top: 14px;
+}
+
 .cms-add-btn:hover {
   background: var(--soft);
 }

@@ -242,6 +242,24 @@
     });
   };
 
+  window.Editor.editPositions = function () {
+    window.ContentLoader.fetchData('research.json').then(function (data) {
+      var alert = data.hiringAlert || {};
+      var form = fieldHtml('Text', 'positions', alert.content, 'richtext') +
+        fieldHtml('Link text (leave empty for no link)', 'positions-link-text', alert.linkText) +
+        fieldHtml('Link address', 'positions-link-url', alert.linkUrl);
+      showModal('Edit Open Positions', form, function () {
+        var text = getFieldValue('positions');
+        if (!text) { showEditorError('Text is required.'); throw new Error('Validation'); }
+        alert.content = text;
+        alert.linkText = getFieldValue('positions-link-text');
+        alert.linkUrl = getFieldValue('positions-link-url');
+        data.hiringAlert = alert;
+        saveAndReload('research.json', data, window.ContentLoader.renderPositions, 'cms-positions');
+      });
+    });
+  };
+
   window.Editor.addResearch = function () {
     window.ContentLoader.fetchData('research.json').then(function (data) {
       var form = fieldHtml('Title', 'title', '') +

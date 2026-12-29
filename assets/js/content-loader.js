@@ -148,6 +148,18 @@
   };
 
   // ============================================================
+  // OPEN POSITIONS: shown on the homepage and the research page
+  // ============================================================
+  window.ContentLoader.renderPositions = function (containerId) {
+    return renderInto(containerId, 'research.json', function (data) {
+      var alert = data.hiringAlert || {};
+      return '<div class="prose"><p>' + (alert.content || '') + '</p>' +
+        (alert.linkUrl && alert.linkText ? '<p>' + titleLink(alert.linkText, alert.linkUrl) + '</p>' : '') + '</div>' +
+        (isAdmin() ? '<button class="cms-add-btn cms-add-btn--after" onclick="Editor.editPositions()">Edit text</button>' : '');
+    });
+  };
+
+  // ============================================================
   // RESEARCH
   // ============================================================
   window.ContentLoader.renderResearch = function (containerId) {
@@ -293,7 +305,8 @@
   window.ContentLoader.renderPage = function () {
     var CL = window.ContentLoader;
     return Promise.all([
-      CL.renderIntro('cms-intro'), CL.renderNews('cms-news'), CL.renderResearch('cms-research'), CL.renderPeople('cms-people'),
+      CL.renderPositions('cms-positions'), CL.renderIntro('cms-intro'),
+      CL.renderNews('cms-news'), CL.renderResearch('cms-research'), CL.renderPeople('cms-people'),
       CL.renderPublications('cms-publications'), CL.renderTeaching('cms-teaching'), CL.renderCommunity('cms-community')
     ]).then(function () {
       var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));

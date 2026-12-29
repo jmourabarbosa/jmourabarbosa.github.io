@@ -77,6 +77,25 @@ describe('Editor.Research', function () {
     });
   });
 
+  it('editPositions updates the open positions text and link', function () {
+    window.ContentLoader.setCache('research.json', { hiringAlert: { title: 'T', content: 'Old', linkText: 'L', linkUrl: 'u' }, cards: [] });
+
+    window.Editor.editPositions();
+
+    return new Promise(function (resolve) { setTimeout(resolve, 50); }).then(function () {
+      assert.equal(document.getElementById('cms-field-positions').value, 'Old');
+      document.getElementById('cms-field-positions').value = 'New';
+      document.getElementById('cms-field-positions-link-text').value = '';
+      document.getElementById('cmsEditorSave').click();
+      return new Promise(function (resolve) { setTimeout(resolve, 50); });
+    }).then(function () {
+      assert.ok(savedArgs, 'saveData should have been called');
+      assert.equal(savedArgs.data.hiringAlert.content, 'New');
+      assert.equal(savedArgs.data.hiringAlert.linkText, '');
+      assert.equal(savedArgs.data.hiringAlert.linkUrl, 'u');
+    });
+  });
+
   it('editResearch updates title and sections by id', function () {
     var data = {
       cards: [
