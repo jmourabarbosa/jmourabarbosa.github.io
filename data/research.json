@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Research Interests",
-    "subtitle": "We study how brain regions work together to remember, decide and adapt. We fit recurrent neural networks to large-scale recordings from rodents, monkeys and humans, and combine them with biophysical models. This lets us ask how computations are distributed across the brain, how neuromodulators shape them, and how they are altered in psychiatric disorders."
+    "subtitle": "We study how brain regions work together to remember, decide and adapt. We combine normative, data-driven and biophysical network models with large-scale recordings from rodents, monkeys and humans. This lets us ask how computations are distributed across the brain, how neuromodulators shape them, and how they are altered in psychiatric disorders."
   },
   "hiringAlert": {
     "title": "Open Positions",
